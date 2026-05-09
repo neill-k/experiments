@@ -1,0 +1,3 @@
+## 2025-02-14 - Explicit Label Association and Async Actions
+**Learning:** Using `useId()` to generate unique IDs and explicit `htmlFor` on the `<label>` alongside `id` on the `<input>` is critical for ensuring inputs without implicit wrapping are accessible to screen readers. For asynchronous actions that block input or form submissions, adding `aria-busy` to the action button is an excellent pattern for communicating loading state dynamically.
+**Action:** Always prefer explicit `useId()` associations in detached form fields to ensure stable and accessible input bindings, and make sure to convey the 'loading' action using `aria-busy` on trigger buttons so that visual loading feedback reaches assistive technologies.
