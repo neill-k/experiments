@@ -1,0 +1,3 @@
+## 2024-05-11 - Responsive Utilities Masking Accessible Names
+**Learning:** When using responsive utility classes (like `hidden sm:inline`) on textual content inside a button, while simultaneously marking the visual icon/avatar as `aria-hidden="true"`, the button loses its accessible name entirely on small viewports (like mobile) where the text is hidden. This makes the button completely unreadable to screen readers on mobile devices.
+**Action:** Always verify that interactive elements with conditionally visible text have an explicit `aria-label` attribute if their remaining visual content is `aria-hidden`.
