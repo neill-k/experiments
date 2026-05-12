@@ -264,12 +264,17 @@ export function Comments({ slug }: { slug: string }) {
             disabled={refreshing}
             className="flex items-center gap-1.5 border-none px-2.5 py-1 text-[10px] font-[family-name:var(--font-mono)] text-[var(--fg)]/40 hover:text-[var(--fg)]/70 disabled:opacity-40"
             title={realtimeStatus === 'connected' ? 'Connected via realtime. Click to refresh.' : realtimeStatus === 'connecting' ? 'Connecting...' : 'Realtime disconnected. Click to refresh.'}
+            aria-label={
+              realtimeStatus === 'connected' ? 'Live connection. Click to refresh comments.' :
+              realtimeStatus === 'connecting' ? 'Connecting to realtime. Click to refresh comments.' :
+              'Polling connection. Click to refresh comments.'
+            }
           >
             <span className={`h-1.5 w-1.5 rounded-full border-none ${
               realtimeStatus === 'connected' ? 'bg-green-500' :
               realtimeStatus === 'connecting' ? 'bg-yellow-500 animate-pulse' :
               'bg-red-400'
-            }`} />
+            }`} aria-hidden="true" />
             {realtimeStatus === 'connected' ? 'Live' :
              realtimeStatus === 'connecting' ? 'Connecting' :
              'Polling'}
@@ -341,8 +346,9 @@ export function Comments({ slug }: { slug: string }) {
                         disabled={deleting === c.id}
                         className="text-[var(--fg)]/30 hover:text-red-500 disabled:opacity-40"
                         title="Delete comment"
+                        aria-label="Delete comment"
                       >
-                        {deleting === c.id ? '...' : '×'}
+                        {deleting === c.id ? <span aria-hidden="true">...</span> : <span aria-hidden="true">×</span>}
                       </button>
                     )}
                   </div>
