@@ -363,6 +363,7 @@ export default function AntFarmPage() {
                 <button
                   onClick={() => setShowHelp(false)}
                   className="text-[var(--fg)]/30 hover:text-[var(--fg)]/60 transition-colors text-xs"
+                  aria-label="Dismiss controls help"
                 >
                   dismiss
                 </button>
@@ -398,8 +399,9 @@ export default function AntFarmPage() {
                   : 'border-[var(--border)] text-[var(--fg)]/40 hover:text-[var(--fg)]/70'
               }`}
               title="Pause / Resume (Space)"
+              aria-label={isPaused ? "Resume simulation" : "Pause simulation"}
             >
-              {isPaused ? '▶' : '⏸'}
+              {isPaused ? <span aria-hidden="true">▶</span> : <span aria-hidden="true">⏸</span>}
             </button>
             {([1, 2, 4] as const).map((s) => (
               <button
@@ -416,6 +418,7 @@ export default function AntFarmPage() {
                     : 'border-[var(--border)] text-[var(--fg)]/30 hover:text-[var(--fg)]/60'
                 }`}
                 title={`Speed ${s}x`}
+                aria-label={`Set speed to ${s}x`}
               >
                 {s}x
               </button>
@@ -427,8 +430,9 @@ export default function AntFarmPage() {
               }}
               className="rounded-lg font-[family-name:var(--font-mono)] text-[11px] px-2 py-1 border border-[var(--border)] text-[var(--fg)]/30 hover:text-blue-400/80 hover:border-blue-500/30 transition-colors"
               title="Trigger Rain (R)"
+              aria-label="Trigger rain"
             >
-              🌧
+              <span aria-hidden="true">🌧</span>
             </button>
           </div>
           {/* right side */}
@@ -444,8 +448,10 @@ export default function AntFarmPage() {
                   : 'border-[var(--border)] text-[var(--fg)]/25 hover:text-[var(--fg)]/50'
               }`}
               title="Toggle controls help (?)"
+              aria-expanded={showHelp}
+              aria-label={showHelp ? "Hide controls help" : "Show controls help"}
             >
-              ?
+              <span aria-hidden="true">?</span>
             </button>
             <a
               href="https://github.com/neill-k/experiments/tree/main/src/app/e/ant-farm"
@@ -473,8 +479,9 @@ export default function AntFarmPage() {
             <button
               onClick={() => setShowComments(false)}
               className="text-[var(--fg)]/30 hover:text-[var(--fg)]/60 transition-colors text-sm"
+              aria-label="Close comments"
             >
-              ✕
+              <span aria-hidden="true">✕</span>
             </button>
           </div>
           <Comments slug="ant-farm" />
