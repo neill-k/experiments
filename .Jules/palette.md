@@ -1,0 +1,3 @@
+## 2024-05-16 - Responsive Accessibility Dropoffs
+**Learning:** Responsive CSS utility classes (like `hidden sm:inline`) applied to the main textual content inside a button can cause the button to lose its accessible name on smaller viewports where the text is hidden. Screen readers will only read the remaining visible content, which might be an un-labelled icon or initialism.
+**Action:** When conditionally hiding text inside buttons or links for responsive layouts, ALWAYS ensure an explicit `aria-label` is placed on the parent `<button>` or `<a>` tag so the accessible name remains consistent across all viewport sizes.
