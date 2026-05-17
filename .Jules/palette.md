@@ -1,0 +1,1 @@
+## 2024-05-30 - aria-busy attribute for asynchronous buttons\n**Learning:** When adding loading states to submit/action buttons, the `aria-busy` attribute provides explicit communication to screen readers, improving accessibility.\n**Action:** Add `aria-busy={loadingState}` to all buttons with asynchronous operations.
