@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Screen Reader Feedback on Answer Form
+**Learning:** Found a missing aria-busy attribute on the submit button for `AnswerInput` in Hard Question. While it correctly shows "Processing…" visually, screen readers should explicitly be told it's in a busy state. Found another instance of `aria-busy` missing on `FavoriteButton` when it's toggled, and `ShareResult` could probably use an explicit aria-label for its copied state. Let's add `aria-busy` to the submit buttons that have `submitting` or `loading` state to communicate loading states for asynchronous actions as per instructions.
+**Action:** Adding `aria-busy` state mapping to async operation loading conditions.
