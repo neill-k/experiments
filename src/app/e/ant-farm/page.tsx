@@ -398,6 +398,7 @@ export default function AntFarmPage() {
                   : 'border-[var(--border)] text-[var(--fg)]/40 hover:text-[var(--fg)]/70'
               }`}
               title="Pause / Resume (Space)"
+              aria-label={isPaused ? "Resume simulation" : "Pause simulation"}
             >
               {isPaused ? '▶' : '⏸'}
             </button>
@@ -427,6 +428,7 @@ export default function AntFarmPage() {
               }}
               className="rounded-lg font-[family-name:var(--font-mono)] text-[11px] px-2 py-1 border border-[var(--border)] text-[var(--fg)]/30 hover:text-blue-400/80 hover:border-blue-500/30 transition-colors"
               title="Trigger Rain (R)"
+              aria-label="Trigger rain"
             >
               🌧
             </button>
@@ -444,6 +446,7 @@ export default function AntFarmPage() {
                   : 'border-[var(--border)] text-[var(--fg)]/25 hover:text-[var(--fg)]/50'
               }`}
               title="Toggle controls help (?)"
+              aria-label={showHelp ? 'Hide controls help' : 'Show controls help'}
             >
               ?
             </button>
@@ -473,6 +476,7 @@ export default function AntFarmPage() {
             <button
               onClick={() => setShowComments(false)}
               className="text-[var(--fg)]/30 hover:text-[var(--fg)]/60 transition-colors text-sm"
+              aria-label="Close comments"
             >
               ✕
             </button>
