@@ -1,0 +1,3 @@
+## 2024-06-25 - Responsive Hidden Content and ARIA Labels
+**Learning:** Components that rely on responsive utility classes (like Tailwind's `hidden sm:inline`) to conditionally hide their main descriptive text can lose their accessible name entirely on small viewports for screen readers if there's no fallback. This is especially true if the remaining visible content is decorative (e.g., an icon with `aria-hidden="true"`).
+**Action:** When creating buttons or interactive elements where the primary text is hidden on small screens, ensure an explicit `aria-label` is provided to maintain accessibility across all viewport sizes.
