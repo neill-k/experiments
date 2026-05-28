@@ -72,6 +72,7 @@ export function AnswerInput({
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={isPracticeMode ? 'Try a practice response...' : 'What do you think?'}
+          aria-label="Your answer"
           disabled={disabled || submitting}
           rows={3}
           className="answer-textarea w-full resize-none bg-transparent pb-3 text-base leading-relaxed outline-none transition-colors"
@@ -210,6 +211,7 @@ export function AnswerInput({
             <button
               onClick={handleSubmit}
               disabled={!text.trim() || submitting || disabled}
+              aria-busy={submitting}
               className="submit-btn rounded-lg px-6 py-3 text-sm font-medium tracking-wide transition-all"
               style={{
                 fontFamily: 'var(--font-mono)',
