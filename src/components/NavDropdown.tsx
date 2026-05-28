@@ -55,10 +55,12 @@ export function NavDropdown() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
+        aria-label="Jump to experiment"
         className="flex items-center gap-1 text-[var(--fg)]/40 hover:text-[var(--fg)]/70 transition-colors"
         title="Jump to experiment"
       >
         <svg
+          aria-hidden="true"
           width="12"
           height="12"
           viewBox="0 0 12 12"
