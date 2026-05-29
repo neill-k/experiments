@@ -38,6 +38,7 @@ export function FavoriteButton({ questionId, initialFavorited = false }: Favorit
     <button
       onClick={toggle}
       disabled={loading}
+      aria-busy={loading}
       className="favorite-btn p-3 transition-colors"
       aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
       style={{ color: favorited ? 'var(--fg)' : 'var(--muted)', minWidth: '44px', minHeight: '44px' }}
@@ -51,6 +52,7 @@ export function FavoriteButton({ questionId, initialFavorited = false }: Favorit
         strokeWidth="1.5"
         strokeLinecap="square"
         strokeLinejoin="miter"
+        aria-hidden="true"
       >
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
       </svg>
