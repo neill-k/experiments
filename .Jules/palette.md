@@ -1,0 +1,3 @@
+## 2024-05-18 - Adding `aria-busy` to Async Buttons
+**Learning:** Across the application, numerous buttons perform asynchronous operations (signing in, posting comments, favoriting, submitting forms) without explicitly communicating their loading state to screen readers. Relying solely on `disabled` states and visual text changes (like "Posting...") leaves assistive technology users without standardized, semantic feedback that the operation is actively processing.
+**Action:** Consistently add the `aria-busy` attribute dynamically bound to the loading/submitting state variable (e.g., `aria-busy={loading}`) on all buttons that trigger asynchronous actions. This pattern should be standard for all new interactive components in the design system.
