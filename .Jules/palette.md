@@ -1,0 +1,3 @@
+## 2024-05-18 - Form Accessibility for Bot Creation
+**Learning:** In Next.js client components where multiple forms might exist or component re-renders happen, static IDs for inputs can cause collisions or mismatch in SSR vs CSR. Without explicit linking, screen readers cannot reliably associate `<label>` text with an `<input>`, leading to poor accessibility for visually impaired users.
+**Action:** Use React's `useId()` hook to generate unique, stable IDs and explicitly bind `<label>` (using `htmlFor`) to `<input>` (using `id`). Additionally, always communicate asynchronous action states on submission buttons using `aria-busy={loadingState}` so screen reader users know an operation is in progress.
