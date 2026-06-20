@@ -339,6 +339,7 @@ export function Comments({ slug }: { slug: string }) {
                       <button
                         onClick={() => deleteComment(c.id)}
                         disabled={deleting === c.id}
+                        aria-label="Delete comment"
                         className="text-[var(--fg)]/30 hover:text-red-500 disabled:opacity-40"
                         title="Delete comment"
                       >
