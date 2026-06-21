@@ -1,0 +1,3 @@
+## 2026-06-21 - Asynchronous Button Loading States
+**Learning:** The memory highlighted that to improve screen reader accessibility for asynchronous actions, explicitly communicate loading states by adding the `aria-busy={state}` attribute to submit or action buttons. This is crucial for screen readers to announce when a background process is happening and when it finishes, instead of remaining silent.
+**Action:** Add `aria-busy` to buttons during asynchronous actions (like sign-in, creating/revoking agents, generating links, posting/deleting comments, etc.) to explicitly inform screen reader users of the loading state.
