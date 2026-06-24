@@ -1,0 +1,3 @@
+## 2026-06-24 - Explicit Label Links and Async Button Feedback
+**Learning:** In React components with client-side state, relying on implicit label wrapping for form inputs isn't always reliable or structurally viable (e.g. when label and input are separated by styling wrappers). Additionally, disabling a button during an async action prevents clicks but doesn't inform screen readers that the action is actively processing.
+**Action:** Use React's `useId()` hook to generate stable IDs and explicitly link `<label htmlFor={id}>` to `<input id={id}>`. Always apply `aria-busy={loadingState}` to submission or action buttons that trigger asynchronous operations, so screen readers can properly announce the loading state.
