@@ -1,0 +1,7 @@
+## 2026-06-27 - Explicit Label Linking with useId
+**Learning:** In React functional components containing forms or inputs, relying solely on wrapper labels or generic IDs can lead to accessibility issues or ID collisions (especially if the component is rendered multiple times). I found that utilizing React's `useId()` hook is the most robust way to generate unique, deterministic IDs for linking `<label htmlFor={id}>` directly to `<input id={id}>`.
+**Action:** When creating or auditing form inputs, always prioritize explicit linking using `htmlFor` and `id` attributes powered by the `useId()` hook over implicit wrapping, to ensure robust screen reader support and prevent cross-component collisions.
+
+## 2026-06-27 - Dynamic Aria-Busy States
+**Learning:** In Next.js App Router applications, explicitly communicating asynchronous loading states to screen readers is critical. While `disabled` prevents interaction, it doesn't convey *why* the button is disabled or that background processing is occurring. I learned that adding `aria-busy={state}` dynamically, along with changing the visible text (e.g., 'Post' to 'Posting...'), significantly improves the experience for assistive technologies during actions like fetching or submitting data.
+**Action:** When adding or auditing asynchronous buttons (like form submissions, comment creation, or data refresh triggers), always verify that an `aria-busy` attribute is bound to the relevant loading/processing state variable alongside the `disabled` attribute.
