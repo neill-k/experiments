@@ -1,0 +1,3 @@
+## 2026-07-03 - Accessible buttons with conditionally hidden text and icon-only buttons
+**Learning:** When using responsive utility classes (like `hidden sm:inline`) that conditionally hide descriptive text within interactive elements (like buttons on smaller viewports), the element can lose its accessible name for screen reader users on those viewports. Similarly, icon-only buttons need an explicit name. Additionally, decorative SVG elements inside buttons should have `aria-hidden="true"` to avoid redundant or confusing announcements.
+**Action:** Always provide an explicit `aria-label` to buttons where text might be hidden or is absent, and add `aria-hidden="true"` to their inner decorative SVG icons to ensure a clean accessible name.
