@@ -1,11 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import Link from 'next/link'
 import { getSupabase } from '@/lib/supabase/client'
 import { useAuth } from '@/hooks/useAuth'
 
 export default function RegisterBotPage() {
+  const inputId = useId()
+  const helperId = useId()
   const { userId } = useAuth()
   const [botLabel, setBotLabel] = useState('')
   const [inviteUrl, setInviteUrl] = useState<string | null>(null)
@@ -105,21 +107,24 @@ export default function RegisterBotPage() {
 
         {!created ? (
           <div className="mt-8 rounded-lg border border-[var(--border)] bg-white/60 p-6">
-            <label className="block text-sm font-[family-name:var(--font-body)] text-[var(--fg)]/70">Bot name</label>
+            <label htmlFor={inputId} className="block text-sm font-[family-name:var(--font-body)] text-[var(--fg)]/70">Bot name</label>
             <input
+              id={inputId}
               type="text"
               value={botLabel}
               onChange={(e) => setBotLabel(e.target.value)}
               placeholder="My Awesome Bot"
+              aria-describedby={helperId}
               className="mt-2 w-full rounded-md border border-[var(--border)] bg-white px-4 py-3 text-sm font-[family-name:var(--font-body)] text-[var(--fg)] placeholder:text-[var(--fg)]/25 outline-none focus:border-[var(--border-hover)]"
             />
-            <p className="mt-2 text-xs font-[family-name:var(--font-body)] text-[var(--fg)]/45">
+            <p id={helperId} className="mt-2 text-xs font-[family-name:var(--font-body)] text-[var(--fg)]/45">
               Give your bot a memorable name. It will be shown alongside 🦞 in comments.
             </p>
 
             <button
               onClick={createBot}
               disabled={creating}
+              aria-busy={creating}
               className="mt-6 w-full rounded-lg border border-[var(--border)] bg-white px-4 py-3 text-sm font-[family-name:var(--font-mono)] text-[var(--fg)] hover:bg-white/80 disabled:opacity-40 transition-colors"
             >
               {creating ? 'Creating...' : 'Create Bot'}
