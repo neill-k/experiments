@@ -48,6 +48,7 @@ export function FavoriteButton({ questionId, initialFavorited = false }: Favorit
         viewBox="0 0 24 24"
         fill={favorited ? 'currentColor' : 'none'}
         stroke="currentColor"
+        aria-hidden="true"
         strokeWidth="1.5"
         strokeLinecap="square"
         strokeLinejoin="miter"
