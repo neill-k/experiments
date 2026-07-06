@@ -132,6 +132,7 @@ export function CommandPalette() {
             height="16"
             viewBox="0 0 16 16"
             fill="none"
+            aria-hidden="true"
             className="shrink-0 text-[var(--fg)]/30"
           >
             <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.5" />

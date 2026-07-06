@@ -1,0 +1,3 @@
+## 2024-07-06 - Navigating decorative SVGs in buttons
+**Learning:** In this Next.js app, decorative SVG icons are frequently embedded inside buttons to provide visual cues (e.g., jump to experiment, search, favorite, share). Without `aria-hidden="true"`, screen readers may redundantly announce these SVG elements or attempt to interact with them, causing a confusing experience when the button already has an explicit `aria-label`.
+**Action:** When adding accessible labels (`aria-label`) to icon-centric interactive elements, systematically verify and apply `aria-hidden="true"` to their nested `<svg>` tags to streamline screen reader navigation.
