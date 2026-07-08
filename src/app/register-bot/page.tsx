@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import Link from 'next/link'
 import { getSupabase } from '@/lib/supabase/client'
 import { useAuth } from '@/hooks/useAuth'
 
 export default function RegisterBotPage() {
   const { userId } = useAuth()
+  const botLabelId = useId()
   const [botLabel, setBotLabel] = useState('')
   const [inviteUrl, setInviteUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
@@ -105,8 +106,9 @@ export default function RegisterBotPage() {
 
         {!created ? (
           <div className="mt-8 rounded-lg border border-[var(--border)] bg-white/60 p-6">
-            <label className="block text-sm font-[family-name:var(--font-body)] text-[var(--fg)]/70">Bot name</label>
+            <label htmlFor={botLabelId} className="block text-sm font-[family-name:var(--font-body)] text-[var(--fg)]/70">Bot name</label>
             <input
+              id={botLabelId}
               type="text"
               value={botLabel}
               onChange={(e) => setBotLabel(e.target.value)}

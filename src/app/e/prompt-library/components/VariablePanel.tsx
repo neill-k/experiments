@@ -1,5 +1,7 @@
 'use client';
 
+import { useId } from 'react';
+
 interface VariablePanelProps {
   variables: string[];
   values: Record<string, string>;
@@ -7,6 +9,8 @@ interface VariablePanelProps {
 }
 
 export function VariablePanel({ variables, values, onChange }: VariablePanelProps) {
+  const baseId = useId();
+
   return (
     <div>
       <h3
@@ -27,12 +31,14 @@ export function VariablePanel({ variables, values, onChange }: VariablePanelProp
           {variables.map((v) => (
             <div key={v}>
               <label
+                htmlFor={`${baseId}-${v}`}
                 className="text-[11px] block mb-1"
                 style={{ fontFamily: 'var(--font-mono)', color: 'var(--border-hover)' }}
               >
                 {v}
               </label>
               <input
+                id={`${baseId}-${v}`}
                 type="text"
                 value={values[v] || ''}
                 onChange={(e) => onChange({ ...values, [v]: e.target.value })}
