@@ -1,0 +1,3 @@
+## 2024-05-24 - Form Input Accessibility
+**Learning:** React form inputs without explicitly linked labels pose an accessibility issue because screen readers may fail to announce the field's purpose clearly. This pattern of wrapping or placing labels adjacent to inputs without `htmlFor` and `id` bindings was observed in several components like `AccountContent`, `register-bot/page`, `SettingsPanel`, and `VariablePanel`.
+**Action:** When adding or updating form fields, always explicitly link `<label>` elements to their corresponding `<input>` or `<select>` elements using the `htmlFor` and `id` attributes. Preferably, utilize React's `useId()` hook to generate globally unique identifiers, preventing ID collisions even if the component is rendered multiple times.

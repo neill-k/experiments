@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import type { Settings } from '../types';
 import { MODELS } from '../constants';
 
@@ -9,6 +10,9 @@ interface SettingsPanelProps {
 }
 
 export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
+  const apiKeyId = useId();
+  const modelId = useId();
+
   return (
     <div
       className="px-4 md:px-6 py-4 border-b"
@@ -23,12 +27,14 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
       <div className="flex flex-col md:flex-row gap-3 md:gap-4 items-start">
         <div className="flex-1 w-full">
           <label
+            htmlFor={apiKeyId}
             className="text-[11px] block mb-1"
             style={{ fontFamily: 'var(--font-mono)', color: 'var(--border-hover)' }}
           >
             api_key
           </label>
           <input
+            id={apiKeyId}
             type="password"
             value={settings.apiKey}
             onChange={(e) => onChange({ ...settings, apiKey: e.target.value })}
@@ -49,12 +55,14 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
         </div>
         <div className="w-full md:w-52">
           <label
+            htmlFor={modelId}
             className="text-[11px] block mb-1"
             style={{ fontFamily: 'var(--font-mono)', color: 'var(--border-hover)' }}
           >
             model
           </label>
           <select
+            id={modelId}
             value={settings.model}
             onChange={(e) => onChange({ ...settings, model: e.target.value })}
             className="w-full px-3 py-2.5 border text-sm outline-none min-h-[44px] transition-colors"
