@@ -4,10 +4,10 @@ import { useEffect, useRef, useCallback, useState } from 'react';
 import { createSimState, tickSimulation, triggerRain, dropFood, caveIn } from './simulation';
 import {
   GRID_W, GRID_H, CELL_PX, CANVAS_W, CANVAS_H,
-  PHERO_RENDER_SKIP, PHERO_RENDER_SCALE, MAX_DPR, MOBILE_MAX_ANTS, MAX_ANTS, COLORS,
+  PHERO_RENDER_SKIP, PHERO_RENDER_SCALE, MAX_DPR, COLORS,
 } from './constants';
 import { CellType } from './types';
-import type { SimState, Ant } from './types';
+import type { SimState } from './types';
 import { Comments } from '@/components/comments/Comments';
 
 /* ── terrain colour helpers ── */
@@ -214,7 +214,7 @@ export default function AntFarmPage() {
   const [isPaused, setIsPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
 
-  const render = useCallback(() => {
+  const render = useCallback(function frame() {
     const canvas = canvasRef.current;
     const terrainCanvas = terrainCanvasRef.current;
     const sim = simRef.current;
@@ -243,7 +243,7 @@ export default function AntFarmPage() {
     renderRain(ctx, sim);
     renderHUD(ctx, sim);
 
-    rafRef.current = requestAnimationFrame(render);
+    rafRef.current = requestAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

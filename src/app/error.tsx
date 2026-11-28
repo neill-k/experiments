@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 
 export default function Error({
   error,
@@ -36,13 +37,13 @@ export default function Error({
             <span className="text-[var(--fg)]/30">↻</span>
             Try again
           </button>
-          <a
+          <Link
             href="/"
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-white/60 px-5 py-2.5 text-sm font-[family-name:var(--font-body)] text-[var(--fg)]/50 hover:text-[var(--fg)] hover:border-[var(--border-hover)] transition-all duration-200"
           >
             <span className="text-[var(--fg)]/30">←</span>
             All experiments
-          </a>
+          </Link>
         </div>
       </div>
     </div>
