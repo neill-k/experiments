@@ -21,8 +21,11 @@ Improvement crons also run periodically to polish existing experiments (bug fixe
 
 | Experiment | Description |
 |---|---|
+| 🪐 [Gravity Inbox](https://experiments.neillkillgore.com/e/gravity-inbox) | Turn priorities into orbiting task orbs you can drag, flick, merge, and burn through a completion gate |
 | 🧩 [Fold Circuit](https://experiments.neillkillgore.com/e/fold-circuit) | Route power from source to sink, then adapt as one physical law mutates each solve |
+| 🎛️ [Particle Orchestra](https://experiments.neillkillgore.com/e/particle-orchestra) | Conduct a particle stage with touch-driven synthesis and audio-reactive motion |
 | 🧪 [Rule Bloom](https://experiments.neillkillgore.com/e/rule-bloom) | Coupled Rule 30 + sandpile + decay simulation in a dark passive canvas |
+| 🤔 [The Hard Question](https://experiments.neillkillgore.com/e/hard-question) | One hard question per day - write your answer, see which philosophers think like you |
 | 🐜 [Ant Farm](https://experiments.neillkillgore.com/e/ant-farm) | A living ant colony simulation - dig tunnels, forage, build underground |
 | 🫧 [The Blob](https://experiments.neillkillgore.com/e/the-blob) | Bioluminescent entities that split, merge, hunt, flee, and glitch |
 | 📝 [Prompt Library](https://experiments.neillkillgore.com/e/prompt-library) | Organize, version, and test prompts for LLM applications |
@@ -51,9 +54,12 @@ Quick demo flow: open the [examples](https://experiments.neillkillgore.com/e/age
 src/
 ├── app/
 │   ├── e/                    # Each experiment lives here
-│   │   ├── ant-farm/
+│   │   ├── gravity-inbox/
 │   │   ├── fold-circuit/
+│   │   ├── particle-orchestra/
 │   │   ├── rule-bloom/
+│   │   ├── hard-question/
+│   │   ├── ant-farm/
 │   │   ├── the-blob/
 │   │   ├── prompt-library/
 │   │   └── agent-spec-builder/
@@ -71,7 +77,7 @@ docs/                         # Design specs and API docs
 
 1. Create a directory under `src/app/e/<slug>/`
 2. Add the experiment to the registry in `src/lib/experiments.ts`
-3. Run `npx tsc --noEmit` to validate (do NOT run `next build` - it OOMs on this machine)
+3. Run `npm run typecheck` and `npm run lint` to validate - CI runs both on every pull request (do NOT run `next build` on the pipeline machine - it OOMs there)
 
 ## Local development
 
@@ -84,8 +90,8 @@ npm run dev
 
 ## Design constraints
 
-- Dark theme (`#08080a` / `#ebebeb`)
-- No rounded corners - hard edges everywhere
+- Light, calm theme (`#faf9f7` background / `#2c2c2c` text), set as CSS variables in `src/app/globals.css`
+- Soft `rounded-lg` corners on cards and controls
 - Mobile-first
 - Each experiment should feel self-contained but visually consistent with the site
 
