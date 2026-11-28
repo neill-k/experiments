@@ -17,7 +17,6 @@ export function AccountContent() {
   const { userId, email, loading: authLoading } = useAuth()
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
-  const [refreshing, setRefreshing] = useState(false)
   const [revoking, setRevoking] = useState<string | null>(null)
 
   // Agent creation state
@@ -33,7 +32,6 @@ export function AccountContent() {
       return
     }
     async function loadAgents() {
-      setRefreshing(true)
       const { data } = await getSupabase()
         .from('agents')
         .select('id, label, created_at, last_used_at, revoked_at')
@@ -41,7 +39,6 @@ export function AccountContent() {
         .order('created_at', { ascending: false })
       setAgents((data ?? []) as Agent[])
       setLoading(false)
-      setRefreshing(false)
     }
     loadAgents()
   }, [userId, authLoading])

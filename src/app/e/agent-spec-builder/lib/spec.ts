@@ -76,8 +76,14 @@ function kv(label: string, value: string, fallback: string) {
   return `- **${label}:** ${v || fallback}`;
 }
 
-export function generateSpecMarkdown(input: SpecInput): string {
-  const now = new Date();
+/**
+ * Pass `generatedAt: null` when the output is server-rendered: a live
+ * timestamp differs between prerender and hydration and breaks hydration.
+ */
+export function generateSpecMarkdown(
+  input: SpecInput,
+  generatedAt: Date | null = new Date(),
+): string {
   const tools = bulletize(input.tools);
   const data = bulletize(input.dataSources);
   const constraints = bulletize(input.constraints);
@@ -114,7 +120,7 @@ export function generateSpecMarkdown(input: SpecInput): string {
 
   return [
     `# ${name}\n`,
-    `**Generated:** ${now.toISOString()}\n`,
+    `**Generated:** ${generatedAt ? generatedAt.toISOString() : "…"}\n`,
     `**Objective:** ${objective}\n`,
     `---\n`,
     section(

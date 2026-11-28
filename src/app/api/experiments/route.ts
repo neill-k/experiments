@@ -22,7 +22,7 @@ export async function GET() {
     
     let match
     while ((match = regex.exec(content)) !== null) {
-      const [, date, title, description, repo, url] = match
+      const [, date, title, description, , url] = match
       
       experiments.push({
         slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),

@@ -1,6 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin, supabaseFromAccessToken } from '@/lib/supabase/server'
 
+interface CorpusMatch {
+  corpus_id: string
+  philosopher: string
+  school: string
+  work: string
+  section: string | null
+  passage_text: string
+  similarity: number
+}
+
+/**
+ * Row shape of the similarity_scores -> philosopher_perspectives join.
+ * The FK is many-to-one, so PostgREST returns a single object, but the
+ * untyped client infers an array - hence the explicit shape.
+ */
+interface ScoreRow {
+  score: number
+  perspective_id: string
+  school: string
+  philosopher_perspectives: {
+    id: string
+    philosopher_name: string
+    school: string
+    perspective_text: string
+    summary: string
+    source: string | null
+    sort_order: number
+  }
+}
+
 export async function GET(req: NextRequest) {
   try {
     const questionId = req.nextUrl.searchParams.get('question_id')
@@ -86,7 +116,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ error: 'Failed to fetch perspectives' }, { status: 500 })
       }
 
-      const mappedPerspectives = (scores || []).map((s: any) => ({
+      const mappedPerspectives = ((scores || []) as unknown as ScoreRow[]).map((s) => ({
         perspective_id: s.perspective_id,
         philosopher_name: s.philosopher_perspectives.philosopher_name,
         school: s.philosopher_perspectives.school,
@@ -97,15 +127,7 @@ export async function GET(req: NextRequest) {
       }))
 
       // Returning-user corpus matches: reuse stored answer embedding.
-      let corpusMatches: Array<{
-        corpus_id: string
-        philosopher: string
-        school: string
-        work: string
-        section: string | null
-        passage_text: string
-        similarity: number
-      }> = []
+      let corpusMatches: CorpusMatch[] = []
 
       if (answer.embedding) {
         const embeddingParam =
@@ -124,7 +146,7 @@ export async function GET(req: NextRequest) {
         if (corpusErr) {
           console.error('Error fetching returning-user corpus matches:', corpusErr)
         } else {
-          corpusMatches = (corpusData || []).map((m: any) => ({
+          corpusMatches = ((corpusData || []) as CorpusMatch[]).map((m) => ({
             corpus_id: m.corpus_id,
             philosopher: m.philosopher,
             school: m.school,
@@ -160,7 +182,7 @@ export async function GET(req: NextRequest) {
 
     // Unauthenticated: only show first perspective summary (teaser).
     return NextResponse.json({
-      perspectives: (perspectives || []).slice(0, 1).map((p: any) => ({
+      perspectives: (perspectives || []).slice(0, 1).map((p) => ({
         perspective_id: p.id,
         philosopher_name: p.philosopher_name,
         school: p.school,

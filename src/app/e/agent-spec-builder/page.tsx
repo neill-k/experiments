@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { generateSpecMarkdown, type SpecInput, type ToolContract, type EvalCase, EVAL_CATEGORIES } from "@/app/e/agent-spec-builder/lib/spec";
 import { presets } from "@/app/e/agent-spec-builder/lib/presets";
 import { Comments } from '@/components/comments/Comments';
@@ -11,7 +11,7 @@ import { lintSpec } from "@/app/e/agent-spec-builder/lib/lint";
 import { evaluateQuality, qualityLabel, qualityColor, qualityTextColor } from "@/app/e/agent-spec-builder/lib/quality";
 import { downloadExportPack } from "@/app/e/agent-spec-builder/lib/export-pack";
 import { downloadPromptPack } from "@/app/e/agent-spec-builder/lib/prompt-pack";
-import { getStats, trackEvent, trackSession, formatStatsSummary, type LocalStats } from "@/app/e/agent-spec-builder/lib/local-stats";
+import { trackEvent, trackSession, formatStatsSummary, type LocalStats } from "@/app/e/agent-spec-builder/lib/local-stats";
 import dynamic from "next/dynamic";
 
 const MarkdownPreview = dynamic(
@@ -31,6 +31,8 @@ const MarkdownPreview = dynamic(
 
 const AUTOSAVE_KEY = "agent-spec-builder-autosave";
 const AUTOSAVE_DEBOUNCE_MS = 500;
+
+const subscribeNever = () => () => {};
 
 const empty: SpecInput = {
   appName: "Agent Spec",
@@ -157,7 +159,13 @@ export default function Home() {
     return () => window.removeEventListener("beforeunload", handler);
   }, [input]);
 
-  const md = useMemo(() => generateSpecMarkdown(input), [input]);
+  // False during prerender and hydration, true afterwards - keeps the
+  // spec's "Generated" timestamp out of the server-rendered HTML.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const md = useMemo(
+    () => generateSpecMarkdown(input, hydrated ? new Date() : null),
+    [input, hydrated],
+  );
   const findings = useMemo(() => lintSpec(input), [input]);
   const quality = useMemo(() => evaluateQuality(input), [input]);
   const [previewMode, setPreviewMode] = useState<"raw" | "preview">("raw");
@@ -619,7 +627,7 @@ export default function Home() {
                     Eval Rubric
                   </div>
                   <p className="mt-0.5 text-[11px] text-[var(--fg)]/40 leading-snug">
-                    Define test cases before building - what does "working correctly" look like?
+                    Define test cases before building - what does &ldquo;working correctly&rdquo; look like?
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -922,7 +930,7 @@ export default function Home() {
               </ul>
             ) : (
               <div className="mt-2 text-xs text-[var(--fg)]/50">
-                Looks decent for an MVP. If you're handing this to an engineer,
+                Looks decent for an MVP. If you&apos;re handing this to an engineer,
                 add one or two concrete eval cases next.
               </div>
             )}

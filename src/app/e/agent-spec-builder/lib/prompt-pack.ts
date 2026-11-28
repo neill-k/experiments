@@ -35,7 +35,6 @@ function generatePrompts(input: SpecInput): PromptEntry[] {
   const dataSources = bulletize(input.dataSources);
   const risks = bulletize(input.risks);
   const objective = input.objective.trim();
-  const context = input.context.trim();
   const users = input.primaryUsers.trim();
   let id = 1;
 

@@ -13,9 +13,10 @@ export function ShareResult({ matches, dayNumber }: ShareResultProps) {
   const [copied, setCopied] = useState(false)
 
   const topMatch = matches[0]
-  if (!topMatch) return null
 
-  const shareText = `Day ${dayNumber} — my answer aligned most with ${topMatch.philosopher_name} (${Math.round(topMatch.similarity * 100)}% semantic match). What did you get?`
+  const shareText = topMatch
+    ? `Day ${dayNumber} — my answer aligned most with ${topMatch.philosopher_name} (${Math.round(topMatch.similarity * 100)}% semantic match). What did you get?`
+    : ''
   const shareUrl = 'https://experiments.neillkillgore.com/e/hard-question'
 
   const handleShare = useCallback(async () => {
@@ -43,6 +44,8 @@ export function ShareResult({ matches, dayNumber }: ShareResultProps) {
       // Clipboard API failed - do nothing
     }
   }, [shareText, shareUrl])
+
+  if (!topMatch) return null
 
   return (
     <button
